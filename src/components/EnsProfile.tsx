@@ -1,16 +1,19 @@
-import { Address } from 'viem'
+import { Address, toCoinType } from 'viem'
 import { Config, useEnsAvatar, useEnsName } from 'wagmi'
 // import { AvatarWithFallback } from './AvatarWithFallback'
 
 export function EnsProfile({
   address,
   config,
+  reverseRecordChainId,
 }: {
   address: Address
   config: Config
+  reverseRecordChainId: number
 }) {
   const name = useEnsName({
     address,
+    coinType: toCoinType(reverseRecordChainId),
     config,
   })
 

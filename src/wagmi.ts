@@ -14,6 +14,7 @@ export const wagmiConfigBatch = createConfig({
     [mainnet.id]: http('https://ethereum-rpc.publicnode.com', {
       batch: {
         batchSize: 1024, // wagmi batches 1kb of requests into a multicall request
+        wait: 50, // batch rpc requests that happen within 10ms of each other
       },
     }),
   },

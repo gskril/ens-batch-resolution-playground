@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Address } from 'viem'
 import { EnsProfile } from './components/EnsProfile'
 import { wagmiConfigBatch, wagmiConfigDefault } from './wagmi'
+import { base, mainnet } from 'wagmi/chains'
 
 const addresses: Address[] = [
   '0x179A862703a4adfb29896552DF9e307980D19285',
@@ -18,8 +19,11 @@ const addresses: Address[] = [
   '0xb163A4e39f5CbeC87769D0FEb68169F7C0BA3b5b',
 ]
 
+const reverseRecordChains = [mainnet, base]
+
 function App() {
   const [component, setComponent] = useState<'default' | 'batch'>()
+  const [reverseRecordChainId, setReverseRecordChainId] = useState<number>(1)
 
   return (
     <>
@@ -27,6 +31,7 @@ function App() {
       <p>Open the network tab to see the requests made with each config.</p>
 
       <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <span>Client config:</span>
         <button
           disabled={!component}
           type="button"
@@ -50,12 +55,27 @@ function App() {
         </button>
       </div>
 
+      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
+        <span>Reverse record chain:</span>
+        {reverseRecordChains.map((chain) => (
+          <button
+            key={chain.id}
+            type="button"
+            disabled={reverseRecordChainId === chain.id}
+            onClick={() => setReverseRecordChainId(chain.id)}
+          >
+            {chain.name}
+          </button>
+        ))}
+      </div>
+
       {component && (
         <ul>
           {addresses.map((address) => (
             <li key={address} style={{ marginBottom: '0.5rem' }}>
               <EnsProfile
                 address={address}
+                reverseRecordChainId={reverseRecordChainId}
                 config={
                   component === 'default'
                     ? wagmiConfigDefault
